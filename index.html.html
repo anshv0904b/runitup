@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run It Up: Start Running in 30 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --chalk:#F4ECDA;
+    --ink:#1D1210;
+    --trail:#7A241C;
+    --trail-light:#98342A;
+    --yellow:#FFC93C;
+    --coral:#FFC93C;
+    --line:rgba(29,18,16,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--chalk);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Big Shoulders Display', sans-serif;
+    text-transform:uppercase;
+    line-height:0.95;
+    letter-spacing:0.5px;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.5px;
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(255,201,60,0.72);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.35);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    padding:16px 28px;
+    border-radius:999px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow:0 6px 20px rgba(255,201,60,0.3);
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 26px rgba(255,201,60,0.45);}
+  .btn:focus-visible{outline:3px solid var(--yellow); outline-offset:3px;}
+  .btn .arrow{transition:transform 0.15s ease;}
+  .btn:hover .arrow{transform:translateX(3px);}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,236,218,0.55);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid rgba(29,18,16,0.1);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:22px;
+    text-transform:uppercase;
+  }
+  .logo span{color:var(--coral);}
+  nav .btn{
+    padding:9px 18px;
+    font-size:12px;
+    background:var(--yellow);
+    color:var(--ink);
+    border:1px solid rgba(29,18,16,0.15);
+    box-shadow:0 3px 10px rgba(255,201,60,0.4);
+  }
+  nav .btn:hover{box-shadow:0 5px 16px rgba(255,201,60,0.55); transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    z-index:0;
+    padding:150px 0 180px;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(255,201,60,0.18), transparent 45%),
+      var(--trail-light);
+    overflow:hidden;
+    color:var(--chalk);
+  }
+  .hero-road{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:100%;
+    color:var(--chalk);
+    opacity:0.4;
+    z-index:0;
+    pointer-events:none;
+  }
+  .excuse-stack{
+    display:flex;
+    gap:12px;
+    margin-top:26px;
+    flex-wrap:wrap;
+    justify-content:center;
+    transition:filter 0.75s ease, opacity 0.75s ease, transform 0.75s ease;
+    filter:blur(0);
+  }
+  .excuse-stack.dismissed{
+    filter:blur(28px);
+    opacity:0;
+    transform:scale(0.85);
+    pointer-events:none;
+  }
+  .excuse-chip{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(29,18,16,0.4);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:999px;
+    padding:8px 14px 8px 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--chalk);
+  }
+  .excuse-icon{font-size:14px;}
+  .excuse-x{
+    width:16px; height:16px;
+    border-radius:50%;
+    background:rgba(255,90,60,0.85);
+    color:#fff;
+    font-size:9px;
+    display:flex; align-items:center; justify-content:center;
+    line-height:1;
+  }
+  .hero-stats{
+    display:flex;
+    align-items:center;
+    gap:26px;
+    margin-top:38px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .stat-group{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background:rgba(29,18,16,0.28);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:14px 22px;
+    cursor:pointer;
+    transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stat-group:hover{transform:translateY(-3px); border-color:rgba(255,201,60,0.4);}
+  .stat-group.lifted{
+    transform:translateY(-7px);
+    border-color:rgba(255,201,60,0.55);
+    box-shadow:0 16px 34px -12px rgba(0,0,0,0.55);
+  }
+  .day-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--yellow);
+    margin-bottom:8px;
+  }
+  .stat-milestone{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.15;
+    color:var(--chalk);
+    text-align:center;
+  }
+  .stat-line{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-top:2px;
+  }
+  .stat-line .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:rgba(244,236,218,0.6);
+    width:56px;
+    text-align:left;
+  }
+  .stat-line .value{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:20px;
+    font-weight:800;
+    color:var(--chalk);
+  }
+  .stat-arrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:20px;
+    color:var(--yellow);
+  }
+  .hero .wrap{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:0;
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    color:var(--yellow);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(56px, 10vw, 118px);
+    margin-bottom:22px;
+    color:var(--chalk);
+  }
+  .hero-value{
+    font-size:18px;
+    max-width:520px;
+    margin:0 auto 34px;
+    color:rgba(244,236,218,0.82);
+  }
+  /* SECTION HEADERS */
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--trail);
+    margin-bottom:12px;
+    display:block;
+  }
+  section{padding:90px 0;}
+  section h2{
+    font-size:clamp(28px, 4vw, 42px);
+    margin-bottom:12px;
+    max-width:640px;
+  }
+  section > .wrap > p.section-sub{
+    max-width:560px;
+    color:rgba(30,36,32,0.7);
+    font-size:17px;
+    margin-bottom:48px;
+  }
+
+  /* DOUBTS */
+  .doubt-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .doubt-card{
+    background:var(--chalk);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px;
+  }
+  .doubt-card q{
+    display:block;
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:20px;
+    text-transform:none;
+    margin-bottom:14px;
+    quotes:none;
+  }
+  .doubt-card p{font-size:15px; color:rgba(30,36,32,0.75);}
+
+  /* OFFER / TRACK TIMELINE */
+  .offer{background:var(--trail); color:var(--chalk);}
+  .offer .kicker{color:var(--yellow);}
+  .offer .section-sub{color:rgba(245,243,236,0.7) !important;}
+  .timeline{
+    position:relative;
+    margin-top:60px;
+    padding-left:0;
+  }
+  .timeline-track{
+    position:relative;
+    height:4px;
+    background:rgba(245,243,236,0.18);
+    border-radius:2px;
+    margin:0 6px 50px;
+  }
+  .timeline-track .fill{
+    position:absolute; left:0; top:0; bottom:0;
+    width:0%;
+    background:var(--yellow);
+    border-radius:2px;
+    transition:width 1.4s ease;
+  }
+  .checkpoint{
+    position:absolute; top:50%; transform:translate(-50%,-50%);
+  }
+  .checkpoint .dot{
+    width:16px; height:16px; border-radius:50%;
+    background:var(--trail); border:3px solid rgba(245,243,236,0.3);
+  }
+  .checkpoint.hit .dot{background:var(--yellow); border-color:var(--yellow);}
+  .checkpoint .label{
+    position:absolute; top:24px; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono', monospace; font-size:12px; white-space:nowrap;
+    opacity:0.8;
+  }
+  .offer-blocks{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .offer-block{
+    background:rgba(152,52,42,0.4);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:26px;
+    transition:transform 0.2s ease, border-color 0.2s ease;
+  }
+  .offer-block:hover{transform:translateY(-4px); border-color:rgba(255,255,255,0.28);}
+  .offer-block .range{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--yellow);
+    margin-bottom:10px;
+    display:block;
+  }
+  .offer-block h3{
+    font-size:22px;
+    text-transform:none;
+    margin-bottom:10px;
+  }
+  .offer-block p{font-size:15.5px; color:rgba(245,243,236,0.75);}
+
+  /* TRUST */
+  .trust .wrap > p.section-sub{margin-bottom:36px;}
+  .stat-strip{
+    display:flex; gap:40px; flex-wrap:wrap;
+    margin-bottom:48px;
+    padding:24px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat{}
+  .stat .num{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:40px; font-weight:800; color:var(--trail);
+  }
+  .stat .label{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; opacity:0.65;}
+  .quote-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .quote-card{
+    background:rgba(232,222,198,0.55);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(29,18,16,0.08);
+    border-radius:16px;
+    padding:28px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .quote-card:hover{transform:translateY(-4px); box-shadow:0 14px 30px -12px rgba(29,18,16,0.25);}
+  .quote-card p.q{
+    font-size:17.5px;
+    margin-bottom:16px;
+  }
+  .quote-card .who{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--trail);
+  }
+
+  /* FINAL CTA */
+  .final-cta{
+    background:var(--ink);
+    color:var(--chalk);
+    text-align:center;
+    padding:110px 24px;
+  }
+  .final-cta h2{
+    font-size:clamp(30px, 5vw, 50px);
+    max-width:700px;
+    margin:0 auto 20px;
+  }
+  .social-proof{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    letter-spacing:0.5px;
+    color:var(--yellow);
+    margin-bottom:14px;
+  }
+  .email-bridge{
+    font-size:14px;
+    color:rgba(244,236,218,0.65);
+    margin-bottom:22px;
+  }
+  .email-form{
+    display:flex;
+    gap:10px;
+    max-width:560px;
+    margin:0 auto;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .email-form input{
+    flex:1;
+    min-width:280px;
+    padding:16px 20px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.18);
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    color:var(--chalk);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    outline:none;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .email-form input::placeholder{color:rgba(244,236,218,0.5);}
+  .email-form input:focus{border-color:rgba(255,201,60,0.5); background:rgba(255,255,255,0.1);}
+  .email-form .btn{white-space:nowrap;}
+  .final-cta .btn{font-size:16px; padding:18px 34px;}
+  .btn-glow{
+    box-shadow:0 0 26px 6px rgba(255,201,60,0.6), 0 0 70px 20px rgba(255,201,60,0.4) !important;
+  }
+  .btn-glow:hover{
+    box-shadow:0 0 34px 9px rgba(255,201,60,0.75), 0 0 90px 26px rgba(255,201,60,0.5) !important;
+  }
+  .fine-print{
+    margin-top:20px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    opacity:0.6;
+  }
+
+  .how-it-works{background:var(--chalk); padding:80px 0;}
+  .steps{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    max-width:480px;
+    margin:44px auto 0;
+  }
+  .step{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    width:100%;
+    background:#E8DEC6;
+    border-radius:16px;
+    padding:20px 24px;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .step:hover{transform:translateX(4px); background:#E2D6B8;}
+  .step .step-num{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:32px;
+    font-weight:800;
+    color:var(--trail);
+    line-height:1;
+    flex-shrink:0;
+  }
+  .step .step-text{font-size:16px; color:var(--ink);}
+  .step-arrow{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--trail);
+    font-size:20px;
+    margin:6px 0;
+  }
+
+  .faq{background:var(--chalk); padding:80px 0;}
+  .faq-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:40px;
+  }
+  .faq-item{
+    background:#E8DEC6;
+    border-radius:16px;
+    padding:24px;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .faq-item:hover{transform:translateY(-4px); background:#E2D6B8;}
+  .faq-item h3{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-size:20px;
+    text-transform:none;
+    letter-spacing:0;
+    margin-bottom:10px;
+    color:var(--ink);
+  }
+  .faq-item p{font-size:15px; color:rgba(29,18,16,0.72);}
+
+  .aside{
+    background:var(--chalk);
+    padding:36px 0;
+  }
+  .aside .wrap{
+    background:rgba(122,36,28,0.12);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:2px dashed rgba(29,18,16,0.55);
+    border-radius:14px;
+    padding:24px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .aside .q{font-family:'IBM Plex Mono', monospace; font-size:15px;}
+  .aside .q b{color:var(--trail);}
+
+  footer{
+    padding:36px 24px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:rgba(30,36,32,0.5);
+  }
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:860px){
+    .doubt-grid, .offer-blocks, .quote-grid, .faq-grid{grid-template-columns:1fr;}
+    .stat-strip{gap:28px;}
+  }
+  .offer, .trust, .final-cta{position:relative; z-index:0; overflow:hidden;}
+
+  .cursor-print{
+    position:fixed;
+    top:0; left:0;
+    width:30px;
+    color:#fff;
+    mix-blend-mode:difference;
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.85;
+    transition:opacity 0.9s ease, transform 0.9s ease;
+    will-change:opacity, transform;
+  }
+  .cursor-print svg{width:100%; height:auto; display:block;}
+  .cursor-print.fade{opacity:0;}
+
+  @media (hover:none){
+    .cursor-print{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .cursor-print{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .timeline-track .fill{transition:none;}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <path id="sole" fill="currentColor" fill-rule="evenodd" d="M20 3c7 0 12 8 12 16 0 6-3 9-3 15 0 8 6 11 6 21 0 13-9 22-15 22s-15-9-15-22c0-10 6-13 6-21 0-6-3-9-3-15C8 11 13 3 20 3z M20,10 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M12,23 L20,31 L28,23 L28,28 L20,36 L12,28 Z M12,37 L20,45 L28,37 L28,42 L20,50 L12,42 Z M12,51 L20,59 L28,51 L28,56 L20,64 L12,56 Z M12,65 L20,73 L28,65 L28,70 L20,78 L12,70 Z"/>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">RUN IT UP</div>
+    <a href="#start" class="btn">Start My First Run <span class="arrow">→</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="hero-road" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+    <path d="M150,440 C165,390 120,355 175,315 C230,275 205,225 275,195 C335,170 315,125 385,100 C425,168 415,137 480,110 C500,102 505,104 520,100"
+      fill="none" stroke="var(--chalk)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="440" r="8" fill="var(--yellow)"/>
+    <text x="166" y="464" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="2" fill="var(--chalk)">DAY 0</text>
+    <g transform="translate(506,86)" fill="var(--chalk)">
+      <rect x="0" y="0" width="7" height="7"/>
+      <rect x="14" y="0" width="7" height="7"/>
+      <rect x="7" y="7" width="7" height="7"/>
+      <rect x="21" y="7" width="7" height="7"/>
+    </g>
+    <text x="540" y="94" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="2" fill="var(--chalk)">DAY 30</text>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="chip">Start Running in 30 Days</span>
+      <h1>Run It Up.</h1>
+      <p class="hero-value">Built for people who've never run a day in their life. Start small. Finish your first 5K in 30 days.</p>
+      <a href="#start" class="btn" id="heroCta">Start My First Run <span class="arrow">→</span></a>
+      <div class="excuse-stack" id="excuseStack">
+        <div class="excuse-chip" style="transform:rotate(-6deg) translateY(2px);">
+          <span class="excuse-icon">⏱</span><span>No time</span><span class="excuse-x">✕</span>
+        </div>
+        <div class="excuse-chip" style="transform:rotate(3deg) translateY(-4px);">
+          <span class="excuse-icon">🏃</span><span>Not athletic</span><span class="excuse-x">✕</span>
+        </div>
+        <div class="excuse-chip" style="transform:rotate(-2deg) translateY(6px);">
+          <span class="excuse-icon">🔁</span><span>Quit before</span><span class="excuse-x">✕</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-group">
+          <span class="day-tag">Day 1</span>
+          <div class="stat-milestone">20-minute<br>walk-run</div>
+        </div>
+        <span class="stat-arrow">→</span>
+        <div class="stat-group">
+          <span class="day-tag">Day 30</span>
+          <div class="stat-milestone">Finish your<br>first 5K</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="how-it-works">
+  <div class="wrap">
+    <span class="kicker">Before you overthink it</span>
+    <h2 class="reveal">It's simpler than you think.</h2>
+    <div class="steps">
+      <div class="step reveal"><span class="step-num">1</span><span class="step-text">Sign up in under a minute. That's the hardest part, and you just did it.</span></div>
+      <span class="step-arrow">↓</span>
+      <div class="step reveal"><span class="step-num">2</span><span class="step-text">Day 1 starts with people just as nervous as you are.</span></div>
+      <span class="step-arrow">↓</span>
+      <div class="step reveal"><span class="step-num">3</span><span class="step-text">Every morning, one less decision to make. Check the roster and go.</span></div>
+      <span class="step-arrow">↓</span>
+      <div class="step reveal"><span class="step-num">4</span><span class="step-text">By Day 30, you'll finish your first 5K. You became a runner long before that.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="offer">
+  <div class="wrap">
+    <span class="kicker">What you're actually signing up for</span>
+    <h2 class="reveal">We did the overthinking so you don't have to. You just have to show up.</h2>
+    <p class="section-sub reveal">Pace over speed, always. Ego stays at the door. Matching sets are optional, but we won't judge.</p>
+
+    <div class="timeline">
+      <div class="timeline-track" id="timelineTrack">
+        <div class="fill" id="timelineFill"></div>
+        <div class="checkpoint" style="left:0%;"><div class="dot"></div><div class="label">Day 1</div></div>
+        <div class="checkpoint" style="left:23%;"><div class="dot"></div><div class="label">Day 7</div></div>
+        <div class="checkpoint" style="left:66%;"><div class="dot"></div><div class="label">Day 20</div></div>
+        <div class="checkpoint" style="left:100%;"><div class="dot"></div><div class="label">Day 30</div></div>
+      </div>
+    </div>
+
+    <div class="offer-blocks">
+      <div class="offer-block reveal">
+        <span class="range">Days 1–7</span>
+        <h3>Get the habit, not the mileage</h3>
+        <p>Show up, run a little, rest on purpose. Right now the habit matters more than the distance.</p>
+      </div>
+      <div class="offer-block reveal">
+        <span class="range">Days 8–20</span>
+        <h3>The part nobody posts about</h3>
+        <p>Motivation left a while ago. This is where discipline quietly takes over, and where most people actually get good at this.</p>
+      </div>
+      <div class="offer-block reveal">
+        <span class="range">Days 21–30</span>
+        <h3>You just ran 5 kilometers</h3>
+        <p>No medal. No finish-line photographer. Just you, slightly out of breath, realizing you actually did it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <span class="kicker">Every runner started here</span>
+    <h2 class="reveal">With a Day 1 they almost skipped.</h2>
+    <div class="stat-strip reveal">
+      <div class="stat">
+        <div class="num">Zero</div>
+        <div class="label">Running experience required to start</div>
+      </div>
+      <div class="stat">
+        <div class="num">30</div>
+        <div class="label">Days to a 5K they didn't think they had</div>
+      </div>
+      <div class="stat">
+        <div class="num">20 min</div>
+        <div class="label">What Day 1 actually costs you</div>
+      </div>
+    </div>
+    <div class="quote-grid">
+      <div class="quote-card reveal">
+        <p class="q">not gonna lie, day 1 felt way too easy, and I almost gave up thinking this was pointless. day 20 me understands now.</p>
+        <div class="who">Priya, first-time runner</div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="q">I ran my first 5K on a random Tuesday morning, and didn't tell a single person. Still one of my proudest days.</p>
+        <div class="who">Rohan</div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="q">bought running shoes three separate times before this, and never wore them once. now i've got two pairs in rotation and an actual reason to use them.</p>
+        <div class="who">Meera</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <span class="kicker">Quick questions</span>
+    <h2 class="reveal">A few things beginners always ask</h2>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <h3>Do I need to run every day?</h3>
+        <p>No. Rest days are built into the plan. Skipping them isn't cheating, it's part of the program.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>What if I miss a day?</h3>
+        <p>Just pick up where you left off. One missed day doesn't reset your progress or your Day 30.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Is this just for losing weight?</h3>
+        <p>No. It's about building the habit of running. Everything else is a bonus, not the point.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>I've genuinely never run before. Is that a problem?</h3>
+        <p>That's exactly who this is built for. Day 1 assumes zero experience.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Is this free?</h3>
+        <p>Yes. Signing up costs nothing. All you need is 20 minutes and a willingness to start.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3>Is this an app I need to download?</h3>
+        <p>No download needed. You get a daily plan and a community running the same days you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="start">
+  <h2>Every great Day 1 starts with the decision you make on Day 0.<br>Don't let tomorrow become another Day 0.</h2>
+  <p class="social-proof">Hundreds of people started exactly like this. Zero running background, one Day 1.</p>
+  <p class="email-bridge">This is how Day 1 reaches you.</p>
+  <form class="email-form" id="emailForm">
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit" class="btn btn-glow">Count Me In <span class="arrow">→</span></button>
+  </form>
+  <div class="fine-print">No gear. No excuses.</div>
+</section>
+
+<footer>RUN IT UP</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  reveals.forEach(el=>io.observe(el));
+
+  // Timeline fill on scroll into view
+  const track = document.getElementById('timelineTrack');
+  const fill = document.getElementById('timelineFill');
+  const checkpoints = document.querySelectorAll('#offer .checkpoint');
+  let filled = false;
+  const io2 = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting && !filled){
+        filled = true;
+        fill.style.width = '100%';
+        checkpoints.forEach((c,i)=> setTimeout(()=>c.classList.add('hit'), 300*i));
+      }
+    });
+  }, {threshold:0.4});
+  if(track) io2.observe(track);
+
+  // Blur the excuses away when someone actually clicks start
+  const heroCta = document.getElementById('heroCta');
+  const excuseStack = document.getElementById('excuseStack');
+  if(heroCta && excuseStack){
+    heroCta.addEventListener('click', (e)=>{
+      if(!excuseStack.classList.contains('dismissed')){
+        e.preventDefault();
+        excuseStack.classList.add('dismissed');
+        setTimeout(()=>{
+          document.getElementById('start')?.scrollIntoView({behavior:'smooth'});
+        }, 700);
+      }
+    });
+  }
+
+  // Day 1 / Day 30 cards: click to lift with a shadow
+  document.querySelectorAll('.stat-group').forEach(el=>{
+    el.addEventListener('click', ()=> el.classList.toggle('lifted'));
+  });
+
+  // Email capture: show a confirmation instead of a dead submit
+  const emailForm = document.getElementById('emailForm');
+  if(emailForm){
+    emailForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = emailForm.querySelector('input').value;
+      emailForm.innerHTML = `<p style="font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--yellow);">You're in. Day 1 lands in your inbox tomorrow morning.</p>`;
+    });
+  }
+
+  // Cursor-trail footprints: spawn alternating L/R prints as the pointer moves
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasHover = window.matchMedia('(hover:hover)').matches;
+  if(!reduceMotion && hasHover){
+    let lastX = null, lastY = null, flip = 1;
+    const SPACING = 46; // min px moved before dropping the next print
+
+    document.addEventListener('pointermove', (e)=>{
+      if(lastX === null){ lastX = e.clientX; lastY = e.clientY; return; }
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      const dist = Math.hypot(dx, dy);
+      if(dist < SPACING) return;
+
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+      const rad = Math.atan2(dy, dx);
+      const perpX = -Math.sin(rad), perpY = Math.cos(rad);
+      const offset = 11 * flip;
+
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      el.setAttribute('viewBox', '0 0 40 90');
+      el.setAttribute('class', 'cursor-print');
+      el.style.left = (e.clientX + perpX*offset - 15) + 'px';
+      el.style.top = (e.clientY + perpY*offset - 33) + 'px';
+      el.style.transform = `rotate(${angle}deg) scaleX(${flip})`;
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#sole');
+      el.appendChild(use);
+      document.body.appendChild(el);
+
+      setTimeout(()=> el.classList.add('fade'), 60);
+      setTimeout(()=> el.remove(), 1000);
+
+      flip *= -1;
+      lastX = e.clientX; lastY = e.clientY;
+    });
+  }
+</script>
+
+</body>
+</html>
